@@ -136,6 +136,33 @@
       "subdomain": "underroot",
       "url": "https://under-root.avibose000.workers.dev",
       "health": "/"
+    },
+    {
+      "id": "sat-guti",
+      "name": "Sat Guti",
+      "short": "7 Guti",
+      "stage": "dev",
+      "tagline": "Knock the stones · Dodge the ball · Rebuild the tower",
+      "about": "A 3D action sports game based on the traditional Bengali street game Sat Guti (Seven Stones / Pittu / Lagori). Two teams face off: knock down the 7 stacked stones, scatter across the village field, and dodge incoming throws while rebuilding the tower. Play solo against AI bots or host a room with friends. This game is currently in active development.",
+      "howTo": [
+        "🎯 Throw Phase: Charge power and throw the ball from behind the line to knock down the 7 stones.",
+        "🏃 Scramble Phase: Attackers rush to gather scattered stones and rebuild the stack from largest to smallest.",
+        "⚾ Defenders Strike: Defenders grab the bouncing ball and throw to eliminate attackers before the tower is built.",
+        "🛡️ Dodge & Win: Duck behind trees and obstacles to dodge throws. Rebuilding the stack or eliminating all attackers wins points!"
+      ],
+      "humans": [1, 8],
+      "seats": "2–14 players · bots fill seats",
+      "time": "5–15 min",
+      "tags": ["3D", "Action", "Bengali"],
+      "accent": "#ff6b35",
+      "bg": ["#421a10", "#140804"],
+      "icon": "games/sat-guti/icon.svg",
+      "screenshots": [],
+      "subdomain": "sat-guti",
+      "url": "https://7-guti.pages.dev",
+      "repo": "https://github.com/Avijit0104/7_guti.git",
+      "branch": "main",
+      "health": "/"
     }
   ]
 }

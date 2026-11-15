@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3e1a0e"/>
+      <stop offset="60%" stop-color="#240f08"/>
+      <stop offset="100%" stop-color="#120603"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#ff7a36" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#ff5722" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ff5722" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ballGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d4ff38" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#d4ff38" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Stone Gradients -->
+    <linearGradient id="st1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9ea7aa"/><stop offset="100%" stop-color="#545f63"/></linearGradient>
+    <linearGradient id="st2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c29b7a"/><stop offset="100%" stop-color="#735338"/></linearGradient>
+    <linearGradient id="st3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b08a68"/><stop offset="100%" stop-color="#644832"/></linearGradient>
+    <linearGradient id="st4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a999e"/><stop offset="100%" stop-color="#49575c"/></linearGradient>
+    <linearGradient id="st5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4aa7d"/><stop offset="100%" stop-color="#8a6136"/></linearGradient>
+    <linearGradient id="st6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9ca3a8"/><stop offset="100%" stop-color="#50575c"/></linearGradient>
+    <linearGradient id="st7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0b86c"/><stop offset="100%" stop-color="#916a27"/></linearGradient>
+    <!-- Ball gradient -->
+    <radialGradient id="tennis" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#faff73"/>
+      <stop offset="50%" stop-color="#d6f022"/>
+      <stop offset="100%" stop-color="#7ea808"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background tile -->
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <circle cx="256" cy="300" r="210" fill="url(#sunGlow)"/>
+
+  <!-- Field ground -->
+  <path d="M0 435 Q 256 395 512 435 L 512 512 L 0 512 Z" fill="#180b06"/>
+  <ellipse cx="256" cy="442" rx="140" ry="24" fill="#0c0402" opacity="0.6"/>
+
+  <!-- Stack of 7 Stones (Bottom to Top) -->
+  <!-- Stone 1 -->
+  <g id="stone-1">
+    <ellipse cx="256" cy="425" rx="122" ry="21" fill="#3a4245"/>
+    <ellipse cx="256" cy="420" rx="120" ry="20" fill="url(#st1)"/>
+    <ellipse cx="256" cy="417" rx="114" ry="16" fill="#b8c2c5" opacity="0.35"/>
+  </g>
+
+  <!-- Stone 2 -->
+  <g id="stone-2">
+    <ellipse cx="256" cy="392" rx="106" ry="19" fill="#4d3725"/>
+    <ellipse cx="256" cy="388" rx="104" ry="18" fill="url(#st2)"/>
+    <ellipse cx="256" cy="385" rx="98" ry="14" fill="#dfbe9f" opacity="0.35"/>
+  </g>
+
+  <!-- Stone 3 -->
+  <g id="stone-3">
+    <ellipse cx="256" cy="360" rx="90" ry="18" fill="#422f20"/>
+    <ellipse cx="256" cy="356" rx="88" ry="17" fill="url(#st3)"/>
+    <ellipse cx="256" cy="353" rx="82" ry="13" fill="#cfab8a" opacity="0.35"/>
+  </g>
+
+  <!-- Stone 4 -->
+  <g id="stone-4">
+    <ellipse cx="256" cy="329" rx="76" ry="17" fill="#313b3e"/>
+    <ellipse cx="256" cy="325" rx="74" ry="16" fill="url(#st4)"/>
+    <ellipse cx="256" cy="323" rx="68" ry="12" fill="#a4b4b9" opacity="0.35"/>
+  </g>
+
+  <!-- Stone 5 -->
+  <g id="stone-5">
+    <ellipse cx="256" cy="300" rx="62" ry="16" fill="#593e23"/>
+    <ellipse cx="256" cy="296" rx="60" ry="15" fill="url(#st5)"/>
+    <ellipse cx="256" cy="294" rx="54" ry="11" fill="#ecc99e" opacity="0.4"/>
+  </g>
+
+  <!-- Stone 6 -->
+  <g id="stone-6">
+    <ellipse cx="256" cy="273" rx="48" ry="15" fill="#363a3d"/>
+    <ellipse cx="256" cy="269" rx="46" ry="14" fill="url(#st6)"/>
+    <ellipse cx="256" cy="267" rx="40" ry="10" fill="#b9bfc4" opacity="0.4"/>
+  </g>
+
+  <!-- Stone 7 (Top) -->
+  <g id="stone-7">
+    <ellipse cx="256" cy="247" rx="34" ry="14" fill="#5f4417"/>
+    <ellipse cx="256" cy="243" rx="32" ry="13" fill="url(#st7)"/>
+    <ellipse cx="256" cy="241" rx="26" ry="9" fill="#f8d994" opacity="0.5"/>
+  </g>
+
+  <!-- Bengali numeral '৭' emblem top-left -->
+  <g transform="translate(68, 64)">
+    <circle cx="28" cy="28" r="28" fill="#ff7043" opacity="0.15"/>
+    <circle cx="28" cy="28" r="24" fill="#ff6b35" opacity="0.25" stroke="#ff8a50" stroke-width="2"/>
+    <text x="28" y="38" font-family="'Baloo 2', 'Noto Sans Bengali', sans-serif" font-weight="800" font-size="28" text-anchor="middle" fill="#ffb088">৭</text>
+  </g>
+
+  <!-- Flying Speed/Motion Lines -->
+  <path d="M470 95 C 430 115 390 145 350 175" stroke="#ffe066" stroke-width="5" stroke-linecap="round" opacity="0.4" stroke-dasharray="16 10"/>
+  <path d="M485 118 C 445 138 410 162 370 190" stroke="#d4ff38" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <path d="M460 135 C 430 152 395 174 362 198" stroke="#ffe066" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- Flying Ball Glow & Ball -->
+  <circle cx="355" cy="180" r="50" fill="url(#ballGlow)"/>
+  <circle cx="355" cy="180" r="26" fill="url(#tennis)"/>
+  <!-- Ball tennis seam lines -->
+  <path d="M336 166 C 344 175 344 185 336 194" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M374 166 C 366 175 366 185 374 194" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Energy sparks / impact particles -->
+  <polygon points="310,195 315,190 312,200 320,196 312,202 316,210 309,203 304,208 307,200 300,198" fill="#ffe066" opacity="0.85"/>
+  <circle cx="328" cy="225" r="3.5" fill="#ffb74d" opacity="0.9"/>
+  <circle cx="295" cy="170" r="2.5" fill="#fff" opacity="0.8"/>
+  <circle cx="388" cy="215" r="3" fill="#ffe066" opacity="0.7"/>
+</svg>
