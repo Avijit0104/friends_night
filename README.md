@@ -2,7 +2,7 @@
 
 Party games for your phone, all in one place. Pick a game, share the room code, and bots fill the empty seats.
 
-**Games:** Vault Rush · Chor Police Dakat Babu · Ram Shaayam Jadu Madhu · The Lost Frontier · Underroot (in development) · Sat Guti (in development)
+**Games:** Vault Rush · Chor Police Dakat Babu · Ram Shaayam Jadu Madhu · The Lost Frontier · Underroot (in development) · Sat Guti
 
 *Developed by Avijit Bose*
 ***https://friends-night.avibose000.workers.dev***
@@ -26,7 +26,7 @@ The hub is a Cloudflare Worker named `friends-night`, connected to this GitHub r
 | Vault Rush | https://vault-rush.avibose000.workers.dev |
 | The Lost Frontier | https://lost-frontier.avibose000.workers.dev |
 | Underroot (in development) | https://under-root.avibose000.workers.dev |
-| Sat Guti (in development) | https://7-guti.avibose000.workers.dev |
+| Sat Guti | https://7-guti.avibose000.workers.dev |
 
 ## Adding a game
 
