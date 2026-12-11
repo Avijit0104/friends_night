@@ -36,12 +36,23 @@
       <p class="sub">Grab your phones, pick a game and share the room code. Short of friends? Bots fill the empty seats.</p>
     </header>
 
+    <section class="quick" aria-label="Quick start">
+      <div class="you">
+        <label for="you-name">Your name</label>
+        <input id="you-name" type="text" autocomplete="nickname" spellcheck="false" placeholder="Type it once, games fill it in" />
+      </div>
+      <div class="quick-btns">
+        <button class="btn primary" id="join-btn" type="button">🔑 Join a friend's game</button>
+        <button class="btn ghost continue" id="continue-btn" type="button" hidden></button>
+      </div>
+    </section>
+
     <section class="picker" aria-labelledby="picker-label">
       <p id="picker-label">How many of you are playing?</p>
       <div class="chips" role="radiogroup" aria-labelledby="picker-label" id="chips"></div>
     </section>
 
-    <section class="grid" id="grid" aria-label="Games" aria-live="polite"></section>
+    <div class="sections" id="games" aria-live="polite"></div>
 
     <section class="actions">
       <button class="btn ghost" id="share-btn" type="button">📤 Share Friend's Night</button>
@@ -68,6 +79,23 @@
       <div class="qr" id="qr" aria-label="QR code for this page"></div>
       <p class="share-url" id="share-url"></p>
       <button class="btn primary" id="copy-btn" type="button">Copy link</button>
+    </div>
+  </div>
+
+  <!-- join a friend's game -->
+  <div class="sheet-wrap" id="join" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet join-sheet" role="dialog" aria-modal="true" aria-labelledby="join-title" tabindex="-1">
+      <button class="sheet-x" type="button" data-close aria-label="Close">✕</button>
+      <h2 id="join-title">Join a friend's game</h2>
+      <form id="join-form" autocomplete="off">
+        <label for="join-code">Room code, or paste the invite link</label>
+        <input id="join-code" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="e.g. ABCD" />
+        <p class="join-label">Which game?</p>
+        <div class="join-games" id="join-games" role="radiogroup" aria-label="Which game"></div>
+        <p class="join-note" id="join-note" role="status"></p>
+        <button class="btn primary" id="join-go" type="submit" disabled>Join the room →</button>
+      </form>
     </div>
   </div>
 

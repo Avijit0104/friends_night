@@ -1,5 +1,8 @@
 /* Friend's Night — hub page logic.
- * Reads games.json, draws the cards, checks (and wakes) each game server, and launches games. */
+ * Reads games.json, draws the cards (grouped in sections), checks each game server (and how many people
+ * are playing, for games that report it), and launches games: plain Play, "Continue" your last game, or
+ * "Join a friend's game" with a room code / invite link. Your name, typed once here, travels to the game
+ * in the URL fragment (#name=…), which browsers never send to any server. */
 (() => {
   'use strict';
 
@@ -9,6 +12,9 @@
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
   };
+  const NEW_FOR_DAYS = 30;     // a game shows a NEW badge this long after its "added" date
+  const MAX_CHIP = 8;          // player chips 1..8, then one "9+" chip for bigger groups
+  const NAME_MAX = 16;
 
   // games.json "hosting":
   //   "links"      (default) each game has its own address in `url` (Cloudflare, Render, ...).
@@ -20,8 +26,12 @@
   const gameUrl = (g) => (onOwnServer && g.subdomain ? `https://${g.subdomain}.${host}/` : g.url);
 
   let games = [];
+  let sections = [];
   const status = {}; // id -> 'checking' | 'online' | 'waking' | 'offline'
-  let humans = Number(store.get('fn_humans')) || 0; // 0 = any
+  let humans = Number(store.get('fn_humans')) || 0; // 0 = any, MAX_CHIP + 1 = "9+"
+  const byId = (id) => games.find((g) => g.id === id);
+  // compact label for buttons: the short name when it really is short ("CPDB"), else the full name
+  const label = (g) => (g.short && g.short.length <= 9 ? g.short : g.name);
 
   /* ---------------- scenery ---------------- */
   function buildSky() {
@@ -79,12 +89,16 @@
 
   /* ---------------- player-count chips ---------------- */
   function buildChips() {
-    const max = Math.max(6, ...games.map((g) => g.humans[1]));
+    const biggest = Math.max(6, ...games.map((g) => g.humans[1]));
+    const top = Math.min(biggest, MAX_CHIP);
+    const opts = [[0, 'Any']].concat(Array.from({ length: top }, (_, i) => [i + 1, String(i + 1)]));
+    if (biggest > MAX_CHIP) opts.push([MAX_CHIP + 1, `${MAX_CHIP + 1}+`]);
+    if (humans > opts[opts.length - 1][0]) humans = 0;
     const box = $('#chips');
-    const opts = [[0, 'Any']].concat(Array.from({ length: max }, (_, i) => [i + 1, String(i + 1)]));
-    box.innerHTML = opts.map(([v, label]) =>
-      `<button class="chip" type="button" role="radio" data-n="${v}" aria-checked="${v === humans}" aria-label="${v ? v + ' player' + (v > 1 ? 's' : '') : 'Any number of players'}">${label}</button>`
-    ).join('');
+    box.innerHTML = opts.map(([v, label]) => {
+      const aria = !v ? 'Any number of players' : v > MAX_CHIP ? `${MAX_CHIP + 1} or more players` : `${v} player${v > 1 ? 's' : ''}`;
+      return `<button class="chip" type="button" role="radio" data-n="${v}" aria-checked="${v === humans}" aria-label="${aria}">${label}</button>`;
+    }).join('');
     box.addEventListener('click', (e) => {
       const b = e.target.closest('.chip'); if (!b) return;
       humans = Number(b.dataset.n);
@@ -102,7 +116,11 @@
     });
   }
 
-  function fits(g) { return !humans || (humans >= g.humans[0] && humans <= g.humans[1]); }
+  function fits(g) {
+    if (!humans) return true;
+    if (humans > MAX_CHIP) return g.humans[1] > MAX_CHIP; // "9+": games that take 9 or more people
+    return humans >= g.humans[0] && humans <= g.humans[1];
+  }
 
   function applyFilter() {
     games.forEach((g) => {
@@ -120,6 +138,12 @@
   // games.json "stage": "dev" = still being built: playable, but labelled as such
   const isDev = (g) => g && g.stage === 'dev';
   const statusLabel = (g, s) => (isDev(g) && s === 'online' ? 'In development' : statusText[s]);
+  // "added": "YYYY-MM-DD" → NEW badge for NEW_FOR_DAYS days
+  const isNew = (g) => {
+    const t = Date.parse(g.added || '');
+    return Number.isFinite(t) && Date.now() - t < NEW_FOR_DAYS * 864e5 && Date.now() >= t;
+  };
+  const lastPlayed = () => { try { return JSON.parse(store.get('fn_last') || 'null'); } catch { return null; } };
 
   // "bg" with more than two colours = a multi-stop sky (e.g. day to night), at "bgAngle" degrees (default 160)
   const cardBg = (g) => (g.bg.length > 2 ? `--card-bg:linear-gradient(${Number(g.bgAngle) || 160}deg,${g.bg.map(esc).join(',')});` : '');
@@ -127,19 +151,27 @@
   const darkPair = (g) => g.bg.slice(-2);
 
   function cardHTML(g, i) {
+    const last = lastPlayed();
+    const badges = [
+      isNew(g) ? '<span class="badge new">NEW</span>' : '',
+      last && last.id === g.id ? '<span class="badge last">Last played</span>' : '',
+    ].join('');
     return `
-    <article class="card${isDev(g) ? ' dev' : ''}" id="card-${esc(g.id)}" style="--accent:${esc(g.accent)};--bg1:${esc(g.bg[0])};--bg2:${esc(g.bg[1])};${cardBg(g)}--in:${(1.3 + i * 0.12).toFixed(2)}s">
+    <article class="card${isDev(g) ? ' dev' : ''}" id="card-${esc(g.id)}" style="--accent:${esc(g.accent)};--bg1:${esc(g.bg[0])};--bg2:${esc(g.bg[1])};${cardBg(g)}--in:${(0.9 + i * 0.1).toFixed(2)}s">
       ${isDev(g) ? '<div class="dev-mark" aria-hidden="true"><span>NOT READY YET</span></div>' : ''}
+      ${badges ? `<div class="badges">${badges}</div>` : ''}
       <div class="card-top">
         <div class="card-icon" style="--bob:${-i * 0.7}s"><img src="${esc(g.icon)}" alt="" width="72" height="72" /></div>
-        <h2 class="card-name">${esc(g.name)}${g.short ? `<small>${esc(g.short)}</small>` : ''}</h2>
+        <h3 class="card-name">${esc(g.name)}${g.short ? `<small>${esc(g.short)}</small>` : ''}</h3>
       </div>
       <p class="card-tag">${esc(g.tagline)}</p>
+      <p class="live" hidden></p>
       <div class="meta">
         <span>👥 ${esc(g.seats)}</span>
         <span>⏱ ${esc(g.time)}</span>
         ${g.tags.map((t) => `<span>${esc(t)}</span>`).join('')}
-        <span class="warn fit" hidden>Up to ${g.humans[1]} people</span>
+        ${(g.hints || []).map((h) => `<span class="hint">${esc(h)}</span>`).join('')}
+        <span class="warn fit" hidden>${g.humans[0]}–${g.humans[1]} people</span>
       </div>
       <div class="card-foot">
         <span class="status" data-s="checking"${isDev(g) ? ' data-dev' : ''}><i></i><span>${statusText.checking}</span></span>
@@ -151,7 +183,7 @@
 
   function soonHTML(i) {
     return `
-    <article class="card soon" style="--in:${(1.3 + i * 0.12).toFixed(2)}s">
+    <article class="card soon" style="--in:${(0.9 + i * 0.1).toFixed(2)}s">
       <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="cup" aria-hidden="true">🍵</div>
       <h3>Next game is brewing…</h3>
@@ -159,17 +191,30 @@
     </article>`;
   }
 
+  // Cards grouped by games.json "sections" (in that order); games without a known section go last.
   function renderCards() {
-    const grid = $('#grid');
-    grid.innerHTML = games.map(cardHTML).join('') + soonHTML(games.length);
+    const wrap = $('#games');
+    const known = new Set(sections.map((s) => s.id));
+    const groups = sections.map((s) => ({ ...s, games: games.filter((g) => g.section === s.id) }))
+      .concat([{ id: 'more', title: '✨ More games', blurb: '', games: games.filter((g) => !known.has(g.section)) }])
+      .filter((s) => s.games.length);
+    let i = 0;
+    wrap.innerHTML = groups.map((s, k) => `
+      <section class="game-section" aria-labelledby="sec-${esc(s.id)}">
+        <div class="section-head" style="--in:${(0.8 + i * 0.1).toFixed(2)}s">
+          <h2 id="sec-${esc(s.id)}">${esc(s.title)}</h2>
+          ${s.blurb ? `<p>${esc(s.blurb)}</p>` : ''}
+        </div>
+        <div class="grid">${s.games.map((g) => cardHTML(g, i++)).join('')}${k === groups.length - 1 ? soonHTML(i++) : ''}</div>
+      </section>`).join('');
     applyFilter();
     // once a card has faded in, drop the entrance animation so later changes can't replay it
-    grid.addEventListener('animationend', (e) => {
+    wrap.addEventListener('animationend', (e) => {
       if (e.animationName === 'card-in') e.target.classList.add('shown');
     });
-    if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) enableTilt(grid);
+    if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) enableTilt(wrap);
 
-    grid.addEventListener('click', (e) => {
+    wrap.addEventListener('click', (e) => {
       const info = e.target.closest('[data-info]');
       if (info) return openGame(info.dataset.info, info);
       const play = e.target.closest('[data-play]');
@@ -180,8 +225,8 @@
     });
   }
 
-  function enableTilt(grid) {
-    grid.addEventListener('pointermove', (e) => {
+  function enableTilt(wrap) {
+    wrap.addEventListener('pointermove', (e) => {
       const card = e.target.closest('.card:not(.soon):not(.dim)'); if (!card) return;
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
@@ -189,17 +234,29 @@
       card.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
       card.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
     });
-    grid.addEventListener('pointerout', (e) => {
+    wrap.addEventListener('pointerout', (e) => {
       const card = e.target.closest('.card');
       if (card && !card.contains(e.relatedTarget)) { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); }
     });
   }
 
-  /* ---------------- server status (and waking sleeping servers) ---------------- */
+  /* ---------------- server status, live player counts (and waking sleeping servers) ---------------- */
   function setStatus(id, s) {
     status[id] = s;
     const el = $(`#card-${CSS.escape(id)} .status`);
-    if (el) { el.dataset.s = s; el.lastElementChild.textContent = statusLabel(games.find((g) => g.id === id), s); }
+    if (el) { el.dataset.s = s; el.lastElementChild.textContent = statusLabel(byId(id), s); }
+  }
+
+  // "live": a path on the game (e.g. /live) answering {"rooms": n, "players": m} with CORS allowed.
+  function setLive(id, data) {
+    const el = $(`#card-${CSS.escape(id)} .live`);
+    if (!el) return;
+    const rooms = Math.max(0, Number(data && data.rooms) || 0);
+    const players = Math.max(0, Number(data && data.players) || 0);
+    if (!players) { el.hidden = true; return; }
+    el.textContent = `🔥 ${players} ${players === 1 ? 'person' : 'people'} playing now` +
+      (rooms > 1 ? ` · ${rooms} rooms` : '');
+    el.hidden = false;
   }
 
   async function check(g) {
@@ -208,17 +265,29 @@
     const slow = setTimeout(() => setStatus(g.id, 'waking'), 2500);
     const ctrl = new AbortController();
     const giveUp = setTimeout(() => ctrl.abort(), onOwnServer ? 8000 : 90000);
+    const base = g.url.replace(/\/$/, '');
     try {
       if (onOwnServer && g.port) {
         const r = await fetch(`/status/${encodeURIComponent(g.id)}`, { cache: 'no-store', signal: ctrl.signal });
         setStatus(g.id, r.ok ? 'online' : 'offline');
-      } else {
-        // another origin: we can't read the answer (no CORS), but getting one at all means the server is up
-        await fetch(g.url.replace(/\/$/, '') + (g.health || '/'), { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
-        setStatus(g.id, 'online');
+        return;
       }
+      if (g.live) {
+        // a real answer: the game is up, and we learn how many people are playing
+        try {
+          const r = await fetch(base + g.live, { cache: 'no-store', signal: ctrl.signal });
+          if (r.ok) { setLive(g.id, await r.json()); setStatus(g.id, 'online'); return; }
+        } catch (err) {
+          if (err.name === 'AbortError') throw err; // gave up: offline
+          // otherwise fall through to the plain check (e.g. the game doesn't have /live yet)
+        }
+      }
+      // another origin without CORS: we can't read the answer, but getting one at all means the server is up
+      await fetch(base + (g.health || '/'), { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
+      setStatus(g.id, 'online');
     } catch {
       setStatus(g.id, 'offline');
+      setLive(g.id, null);
     } finally {
       clearTimeout(slow); clearTimeout(giveUp);
     }
@@ -250,7 +319,7 @@
   });
 
   function openGame(id) {
-    const g = games.find((x) => x.id === id); if (!g) return;
+    const g = byId(id); if (!g) return;
     $('#sheet-body').innerHTML = `
       <div class="sheet-head">
         <img src="${esc(g.icon)}" alt="" width="84" height="84" />
@@ -258,13 +327,18 @@
       </div>
       ${isDev(g) ? '<p class="dev-note">🚧 <b>In development.</b> You can play it, but it isn\'t finished yet.</p>' : ''}
       <p>${esc(g.about)}</p>
-      <div class="meta"><span>👥 ${esc(g.seats)}</span><span>⏱ ${esc(g.time)}</span></div>
+      <div class="meta"><span>👥 ${esc(g.seats)}</span><span>⏱ ${esc(g.time)}</span>${(g.hints || []).map((h) => `<span class="hint">${esc(h)}</span>`).join('')}</div>
       <h3>How to play</h3>
       <ul class="howto">${g.howTo.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
       ${g.screenshots.length ? `<h3>Screenshots</h3><div class="shots">${g.screenshots.map((s, i) => `<img src="${esc(s)}" alt="${esc(g.name)} screenshot ${i + 1}" loading="lazy" />`).join('')}</div>` : ''}
       <div class="sheet-cta">
-        <a class="btn primary play" href="${esc(gameUrl(g))}" data-play="${esc(g.id)}">Play ${esc(g.short || g.name)} <span class="arrow">→</span></a>
+        <a class="btn primary play" href="${esc(gameUrl(g))}" data-play="${esc(g.id)}">Play ${esc(label(g))} <span class="arrow">→</span></a>
       </div>`;
+    // landscape screenshots (the sideways games) get a wide frame instead of the tall phone one
+    document.querySelectorAll('#sheet-body .shots img').forEach((img) => {
+      const mark = () => img.classList.toggle('wide', img.naturalWidth > img.naturalHeight);
+      if (img.complete) mark(); else img.addEventListener('load', mark, { once: true });
+    });
     openSheet($('#sheet'), { '--bg1': darkPair(g)[0], '--bg2': darkPair(g)[1], '--accent': g.accent });
   }
   $('#sheet-body').addEventListener('click', (e) => {
@@ -272,10 +346,32 @@
     if (play && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); launch(play.dataset.play, play); }
   });
 
+  /* ---------------- your name (typed once, passed to every game) ---------------- */
+  const cleanName = (s) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
+  const myName = () => cleanName(store.get('fn_name'));
+  function setupName() {
+    const input = $('#you-name');
+    input.maxLength = NAME_MAX;
+    input.value = myName();
+    input.addEventListener('input', () => store.set('fn_name', cleanName(input.value)));
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') input.blur(); });
+  }
+
   /* ---------------- launching a game ---------------- */
-  function launch(id, fromEl) {
-    const g = games.find((x) => x.id === id); if (!g) return;
-    const url = gameUrl(g);
+  // The room goes in the query (?room=CODE, which every game reads); the name goes in the fragment
+  // (#name=…), so it never reaches a server or its logs. Games that don't read it simply ignore it.
+  function launchUrl(g, room) {
+    const u = new URL(gameUrl(g));
+    if (room) u.searchParams.set('room', room);
+    const name = myName();
+    if (name) u.hash = 'name=' + encodeURIComponent(name);
+    return u.toString();
+  }
+
+  function launch(id, fromEl, { room } = {}) {
+    const g = byId(id); if (!g) return;
+    const url = launchUrl(g, room);
+    store.set('fn_last', JSON.stringify({ id: g.id, at: Date.now() }));
     const el = $('#launch');
     const r = fromEl.getBoundingClientRect();
     el.style.setProperty('--x', r.left + r.width / 2 + 'px');
@@ -284,8 +380,9 @@
     el.style.setProperty('--bg2', darkPair(g)[1]);
     el.style.setProperty('--accent', g.accent);
     $('#launch-icon').src = g.icon;
-    $('#launch-title').textContent = `Opening ${g.name}`;
+    $('#launch-title').textContent = room ? `Joining room ${room}` : `Opening ${g.name}`;
     $('#launch-note').textContent = status[g.id] !== 'online' ? 'Waking up the game server. This can take a moment…'
+      : room ? `${g.name}: your friends are waiting!`
       : isDev(g) ? 'Still in development: things may change or break. Have fun testing!' : 'Get your friends ready!';
     el.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('open')));
@@ -293,8 +390,75 @@
   }
   // coming back with the browser's Back button restores the page from cache: hide the overlay again
   addEventListener('pageshow', (e) => {
-    if (e.persisted) { const el = $('#launch'); el.classList.remove('open'); el.hidden = true; checkAll(); }
+    if (e.persisted) { const el = $('#launch'); el.classList.remove('open'); el.hidden = true; checkAll(); showContinue(); }
   });
+
+  /* ---------------- continue your last game ---------------- */
+  function showContinue() {
+    const btn = $('#continue-btn');
+    const last = lastPlayed();
+    const g = last && byId(last.id);
+    btn.hidden = !g;
+    if (!g) return;
+    btn.innerHTML = `<img src="${esc(g.icon)}" alt="" width="26" height="26" /> Continue: ${esc(label(g))}`;
+    btn.style.setProperty('--accent', g.accent);
+    btn.onclick = () => launch(g.id, btn);
+  }
+
+  /* ---------------- join a friend's game ---------------- */
+  let joinGame = null; // chosen game id
+  const CODE_RE = /^[A-Z0-9]{3,10}$/;
+
+  // An invite link someone pasted: which game is it, and which room?
+  function parseInvite(text) {
+    let u;
+    try { u = new URL(text.trim()); } catch { return null; }
+    const g = games.find((x) => { try { return new URL(x.url).host === u.host; } catch { return false; } });
+    if (!g) return null;
+    const room = (u.searchParams.get('room') || '').toUpperCase();
+    return { g, room };
+  }
+
+  function updateJoin() {
+    const raw = $('#join-code').value;
+    const invite = /^https?:\/\//i.test(raw.trim()) ? parseInvite(raw) : null;
+    if (invite) { joinGame = invite.g.id; }
+    document.querySelectorAll('#join-games [data-g]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.g === joinGame)));
+    const code = invite ? invite.room : raw.trim().toUpperCase();
+    const ok = !!joinGame && CODE_RE.test(code);
+    const note = $('#join-note');
+    if (/^https?:\/\//i.test(raw.trim()) && !invite) note.textContent = "That link isn't one of our games.";
+    else if (invite && !invite.room) note.textContent = `That's a ${invite.g.name} link without a room code.`;
+    else if (!joinGame && raw.trim()) note.textContent = 'Now pick the game your friend is playing.';
+    else note.textContent = '';
+    $('#join-go').disabled = !ok;
+    return ok ? { id: joinGame, room: code } : null;
+  }
+
+  function setupJoin() {
+    $('#join-games').innerHTML = games.map((g) => `
+      <button type="button" role="radio" aria-checked="false" data-g="${esc(g.id)}" style="--accent:${esc(g.accent)}">
+        <img src="${esc(g.icon)}" alt="" width="40" height="40" /><span>${esc(label(g))}</span>
+      </button>`).join('');
+    $('#join-games').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-g]'); if (!b) return;
+      joinGame = b.dataset.g;
+      updateJoin();
+    });
+    $('#join-code').addEventListener('input', updateJoin);
+    $('#join-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const j = updateJoin();
+      if (j) launch(j.id, $('#join-go'), { room: j.room });
+    });
+    $('#join-btn').addEventListener('click', () => {
+      joinGame = null;
+      $('#join-code').value = '';
+      updateJoin();
+      openSheet($('#join'));
+      setTimeout(() => $('#join-code').focus(), 50);
+    });
+  }
 
   /* ---------------- share + install ---------------- */
   let qrLoaded = null;
@@ -345,22 +509,37 @@
     clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
+  /* ---------------- visitor counts (Cloudflare Web Analytics: free, no cookies) ---------------- */
+  function startAnalytics(token) {
+    if (!token || !/^[a-f0-9]{16,64}$/i.test(token) || location.protocol !== 'https:') return;
+    const s = document.createElement('script');
+    s.defer = true;
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', JSON.stringify({ token }));
+    document.head.appendChild(s);
+  }
+
   /* ---------------- start ---------------- */
   buildSky();
+  setupName();
   fetch('games.json', { cache: 'no-cache' })
     .then((r) => r.json())
     .then((data) => {
       games = data.games;
+      sections = data.sections || [];
       onOwnServer = data.hosting === 'own-server' && location.protocol === 'https:' && !/^(localhost|127\.|\[::1\])/.test(host);
       buildChips();
       renderCards();
+      setupJoin();
+      showContinue();
+      startAnalytics(data.analyticsToken);
       checkAll();
-      // keep the lights honest while the page is open
+      // keep the lights (and player counts) honest while the page is open
       setInterval(() => { if (!document.hidden) checkAll(); }, 60000);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAll(); });
     })
     .catch(() => {
-      $('#grid').innerHTML = '<p style="text-align:center;color:var(--ink-soft)">Couldn\'t load the games list. Check your connection and refresh.</p>';
+      $('#games').innerHTML = '<p style="text-align:center;color:var(--ink-soft)">Couldn\'t load the games list. Check your connection and refresh.</p>';
     });
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

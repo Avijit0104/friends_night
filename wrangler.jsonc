@@ -4,6 +4,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "friends-night",
   "compatibility_date": "2026-11-01",
+  // runs before every deploy (and `wrangler dev`): checks hub/games.json and the page, and stops the deploy if
+  // anything is broken. Run it by hand with: node scripts/check-games.mjs
+  "build": { "command": "node scripts/check-games.mjs" },
   "assets": {
     "directory": "./hub",
     "not_found_handling": "404-page"
