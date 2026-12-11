@@ -186,6 +186,36 @@
       "repo": "https://github.com/Avijit0104/7_guti.git",
       "branch": "main",
       "health": "/"
+    },
+    {
+      "id": "chiclet",
+      "name": "Chiclet",
+      "short": "Chiclet",
+      "tagline": "Catch · Run · Hide in the hay · Don't be the Chiclet",
+      "about": "The village catching game we played as kids, now in 3D. One kid is the Chiclet and catches others by touching them, and whoever gets caught becomes the next Chiclet. If the Chiclet catches nobody for a while, they can shout CALL CHICLET! Then everyone must race to touch the Chiclet, and the last one to touch is next. Hide in haystacks, sprint, dash, on a village field by day or by lantern light at night. Play solo with bots or make a room for friends.",
+      "howTo": [
+        "🏃 One kid is the Chiclet (glowing red). Touch someone and they become the next Chiclet.",
+        "⏱️ A new Chiclet counts for 2 s and can't catch back the kid who caught them for 3 s.",
+        "🌾 Hide in a haystack for up to 8 s, but if the Chiclet stands next to it for a second, you're found!",
+        "📣 No catch for a while? The Chiclet can CALL CHICLET! Everyone must touch the Chiclet within 15 s, and the last one to touch is next.",
+        "🏆 Catch +3, first touch after a call +2. You lose 1 point for every 2 s as the Chiclet. Least Chiclet time wins."
+      ],
+      "humans": [1, 8],
+      "seats": "4–8 players · bots fill seats",
+      "time": "3–8 min",
+      "tags": ["3D", "Action", "Bengali"],
+      "section": "classics",
+      "added": "2026-12-12",
+      "hints": ["📱 Turn your phone sideways", "⚡ Best on newer phones"],
+      "accent": "#ff3b1f",
+      "bg": ["#3b1a4a", "#120a1e"],
+      "icon": "games/chiclet/icon.svg",
+      "screenshots": ["games/chiclet/1-menu.webp", "games/chiclet/2-day.webp", "games/chiclet/3-night.webp"],
+      "subdomain": "chiclet",
+      "url": "https://chiclet.avibose000.workers.dev",
+      "repo": "https://github.com/Avijit0104/chiclet.git",
+      "branch": "main",
+      "health": "/healthz"
     }
   ]
 }

@@ -11,7 +11,7 @@
 
 ## Status
 
-Done and live. Lists: Vault Rush, Chor Police Dakat Babu, Ram Shaayam Jadu Madhu, The Lost Frontier, Underroot (marked in development), Sat Guti. *Developed by Avijit Bose.*
+Done and live. Lists: Vault Rush, Chor Police Dakat Babu, Ram Shaayam Jadu Madhu, The Lost Frontier, Underroot (marked in development), Sat Guti, Chiclet (added 2026-12-12). *Developed by Avijit Bose.*
 
 ## ⚠ Duplicate checkout
 
@@ -33,6 +33,7 @@ Done and live. Lists: Vault Rush, Chor Police Dakat Babu, Ram Shaayam Jadu Madhu
 | The Lost Frontier | https://lost-frontier.avibose000.workers.dev |
 | Underroot (in development) | https://under-root.avibose000.workers.dev |
 | Sat Guti | https://7-guti.avibose000.workers.dev |
+| Chiclet | https://chiclet.avibose000.workers.dev |
 
 ## Adding a game (the main task here)
 
