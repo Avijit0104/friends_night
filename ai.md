@@ -20,7 +20,7 @@ Done and live. Lists: Vault Rush, Chor Police Dakat Babu, Ram Shaayam Jadu Madhu
 ## Structure
 
 - `hub/` — the hub page (plain HTML/CSS/JS, no build step). **`hub/games.json` is the list of games** — this is what you edit to add/change a game card.
-- `wrangler.jsonc` — hosts `hub/` on Cloudflare Workers (free, static). Worker name `friends-night`.
+- `wrangler.jsonc` — hosts `hub/` on Cloudflare Workers (free, static). Worker name `friends-night`. Its `build` step runs **`scripts/check-games.mjs` before every deploy**: it validates `games.json` (ids, URLs, `[min,max]` people, colours, dates, sections, that every icon/screenshot file exists) and that the "Developed by Avijit Bose" credit is on the page, and **stops the deploy** if anything is wrong. Run it by hand: `node scripts/check-games.mjs`.
 - `server/` + `GUIDE.md` — an alternative one-server **Oracle Cloud** setup. **Not in use** (Oracle needs a card the owner doesn't have). Kept for later.
 
 ## Game links the hub points at
@@ -39,7 +39,24 @@ Done and live. Lists: Vault Rush, Chor Police Dakat Babu, Ram Shaayam Jadu Madhu
 
 1. Put its icon in `hub/games/<id>/` (square PNG/SVG; screenshots optional).
 2. Copy an entry in `hub/games.json` and edit: `id` (lowercase unique), `url` (where **Play** goes), `health` (a fast endpoint like `/healthz` for the status light), `humans` `[min,max]` people (bots fill the rest), plus `name`/`short`/`tagline`/`about`/`howTo`/`seats`/`time`/`tags`/`accent`/`bg`/`icon`/`screenshots`. `stage: "dev"` gives a diagonal "NOT READY YET" watermark and "In development" (Play still works) — remove when ready. `subdomain`/`repo`/`branch`/`port` are only for the parked Oracle setup.
-3. Push. The new card appears.
+   Newer fields (2026-12-12): `section` (one of the top-level `sections`: `classics` / `party` / `adventure`; cards are grouped under those headings), `added` (`YYYY-MM-DD`, shows a **NEW** badge for 30 days), `hints` (device chips like "📱 Turn your phone sideways"), `live` (path like `/live` answering `{"rooms":n,"players":m}` with CORS, shows "🔥 N people playing now"), `bgAngle` + 3+ `bg` colours for a multi-stop sky. Screenshots are **WebP** (~30 KB each, phone portrait or landscape; landscape ones get a wide frame).
+3. Run `node scripts/check-games.mjs`, then push. The new card appears.
+
+## Hub features (2026-12-12)
+
+- **Join a friend's game:** type a room code + pick the game, or paste an invite link; opens `<url>?room=CODE`. All games accept `?room=`.
+- **Your name:** typed once on the hub (`localStorage fn_name`), sent to the game as **`#name=…`** in the URL fragment (never reaches a server). CPDB, RSJM, Vault Rush, Lost Frontier and Sat Guti read it into their own saved-name key on load. Underroot and Chiclet don't yet.
+- **Continue:** the last launched game (`fn_last`) gets a "Continue: …" button and a "Last played" badge.
+- **Live counts:** CPDB, RSJM, Vault Rush and Lost Frontier have a `/live` endpoint (Worker, CORS `*`, cached 15 s per Worker instance). Sat Guti is peer-to-peer (no server rooms), so no count.
+- **Player filter:** chips 1–8 plus "9+" (games whose max is above 8).
+- **Analytics:** top-level `analyticsToken` in `games.json` turns on Cloudflare Web Analytics (free, no cookies). Empty until the owner creates the site in the Cloudflare dashboard and pastes the token.
+- CSS: `[hidden]` always wins (it used to be beaten by `.btn`, which showed the Install button when it shouldn't); entrance animations use `backwards` fill so content is visible even if animations never run.
+
+## Testing Workers locally on this PC
+
+Windows **Smart App Control** blocks freshly downloaded `workerd.exe` (newer Wrangler versions fail with `spawn UNKNOWN`). Use the already-trusted copy in `C:\claude_work\games
+ew_game_idea\game
+ode_modules\.bin\wrangler` (4.160) for `wrangler dev` / `deploy`. Never turn Smart App Control off.
 
 ## Preview locally
 
@@ -51,4 +68,4 @@ The hub was the reason all the games moved to Cloudflare Workers (free, no card,
 
 ## Sensible next steps
 
-Keep `games.json` current as games change status (e.g. flip `stage` off when a game is ready). Keep editing `friends_night`, not the duplicate.
+Keep `games.json` current as games change status (e.g. flip `stage` off when a game is ready). Keep editing `friends_night`, not the duplicate. Possible next: `#name=` support + `/live` in Underroot and Chiclet; analytics token from the owner.
