@@ -45,9 +45,9 @@ Done and live. Lists: Vault Rush, Chor Police Dakat Babu, Ram Shaayam Jadu Madhu
 ## Hub features (2026-12-12)
 
 - **Join a friend's game:** type a room code + pick the game, or paste an invite link; opens `<url>?room=CODE`. All games accept `?room=`.
-- **Your name:** typed once on the hub (`localStorage fn_name`), sent to the game as **`#name=…`** in the URL fragment (never reaches a server). CPDB, RSJM, Vault Rush, Lost Frontier and Sat Guti read it into their own saved-name key on load. Underroot and Chiclet don't yet.
+- **Your name:** typed once on the hub (`localStorage fn_name`), sent to the game as **`#name=…`** in the URL fragment (never reaches a server). CPDB, RSJM, Vault Rush, Lost Frontier and Sat Guti read it into their own saved-name key on load. Underroot and Chiclet do too once their `hub-name-live` branches are live.
 - **Continue:** the last launched game (`fn_last`) gets a "Continue: …" button and a "Last played" badge.
-- **Live counts:** CPDB, RSJM, Vault Rush and Lost Frontier have a `/live` endpoint (Worker, CORS `*`, cached 15 s per Worker instance). Sat Guti is peer-to-peer (no server rooms), so no count.
+- **Live counts:** CPDB, RSJM, Vault Rush and Lost Frontier have a `/live` endpoint (Worker, CORS `*`, cached 15 s per Worker instance). Underroot and Chiclet get one on their `hub-name-live` branches (one Durable Object per room there, so rooms report to a small counter object); this hub's `live-underroot-chiclet` branch turns their counts on, so merge it after those games are live (until then the hub just falls back to the plain status check). Sat Guti is peer-to-peer (no server rooms), so no count.
 - **Player filter:** chips 1–8 plus "9+" (games whose max is above 8).
 - **Analytics:** top-level `analyticsToken` in `games.json` turns on Cloudflare Web Analytics (free, no cookies). Empty until the owner creates the site in the Cloudflare dashboard and pastes the token.
 - CSS: `[hidden]` always wins (it used to be beaten by `.btn`, which showed the Install button when it shouldn't); entrance animations use `backwards` fill so content is visible even if animations never run.

@@ -156,7 +156,8 @@
       "screenshots": ["games/underroot/1-menu.webp", "games/underroot/2-jungle.webp"],
       "subdomain": "underroot",
       "url": "https://under-root.avibose000.workers.dev",
-      "health": "/"
+      "health": "/",
+      "live": "/live"
     },
     {
       "id": "sat-guti",
@@ -215,7 +216,8 @@
       "url": "https://chiclet.avibose000.workers.dev",
       "repo": "https://github.com/Avijit0104/chiclet.git",
       "branch": "main",
-      "health": "/healthz"
+      "health": "/healthz",
+      "live": "/live"
     }
   ]
 }
