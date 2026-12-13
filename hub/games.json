@@ -242,7 +242,7 @@
       "accent": "#5cc8ff",
       "bg": ["#163a6a", "#081226"],
       "icon": "games/baraf-jal/icon.svg",
-      "screenshots": [],
+      "screenshots": ["games/baraf-jal/1-title.webp", "games/baraf-jal/2-menu.webp", "games/baraf-jal/3-play.webp"],
       "subdomain": "baraf-jal",
       "url": "https://baraf-jal.avibose000.workers.dev",
       "repo": "https://github.com/Avijit0104/baraf_jal.git",

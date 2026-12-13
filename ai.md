@@ -11,7 +11,7 @@
 
 ## Status
 
-Done and live. Lists: Vault Rush, Chor Police Dakat Babu, Ram Shaayam Jadu Madhu, The Lost Frontier, Underroot (marked in development), Sat Guti, Chiclet (added 2026-12-12), Baraf Jal (added 2026-12-13; card waits on its Cloudflare deploy at baraf-jal.avibose000.workers.dev). *Developed by Avijit Bose.*
+Done and live. Lists: Vault Rush, Chor Police Dakat Babu, Ram Shaayam Jadu Madhu, The Lost Frontier, Underroot (marked in development), Sat Guti, Chiclet (added 2026-12-12), Baraf Jal (added 2026-12-13). *Developed by Avijit Bose.*
 
 ## ⚠ Duplicate checkout
 
