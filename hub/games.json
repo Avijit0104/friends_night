@@ -218,6 +218,37 @@
       "branch": "main",
       "health": "/healthz",
       "live": "/live"
+    },
+    {
+      "id": "baraf-jal",
+      "name": "Baraf Jal",
+      "short": "Baraf Jal",
+      "tagline": "Baraf! You're ice · Jal! You're free · Three strikes and you're out",
+      "about": "Freeze tag (baraf pani) from our childhood, now in 3D with the same village kids as Chiclet. One kid is the hunter, and a touch turns you to ice. Stand next to a frozen friend to melt them. Freeze three times in a round and you're out, and the first kid out hunts next round. Play solo with bots or make a room for friends.",
+      "howTo": [
+        "🧊 Baraf! The hunter (glowing red) freezes you with a touch. You can't move.",
+        "💧 Jal! Stand next to a frozen friend for 1.5 s to melt them. They get a 3 s shield.",
+        "❌ Frozen 3 times in a round = out. The first kid out is the next hunter.",
+        "⏱️ The hunter wins a round by freezing everyone at once. Runners win by lasting till the clock ends.",
+        "🏆 Points for staying on your feet, rescuing friends and freezing kids. Most points after 5 rounds wins."
+      ],
+      "humans": [1, 8],
+      "seats": "4–8 players · bots fill seats",
+      "time": "8–15 min",
+      "tags": ["3D", "Action", "Bengali"],
+      "section": "classics",
+      "added": "2026-12-13",
+      "hints": ["📱 Turn your phone sideways", "⚡ Best on newer phones"],
+      "accent": "#5cc8ff",
+      "bg": ["#163a6a", "#081226"],
+      "icon": "games/baraf-jal/icon.svg",
+      "screenshots": [],
+      "subdomain": "baraf-jal",
+      "url": "https://baraf-jal.avibose000.workers.dev",
+      "repo": "https://github.com/Avijit0104/baraf_jal.git",
+      "branch": "main",
+      "health": "/healthz",
+      "live": "/live"
     }
   ]
 }
