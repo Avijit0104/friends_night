@@ -318,7 +318,7 @@
       <button class="open-room" type="button" data-game="${esc(g.id)}" data-room="${esc(r.room)}" style="--accent:${esc(g.accent)}"
         aria-label="Join ${esc(r.host)}'s ${esc(g.name)} room, ${r.players}${r.max ? ' of ' + r.max : ''} players">
         <img src="${esc(g.icon)}" alt="" width="40" height="40" />
-        <span class="or-text"><b>${esc(r.host)}'s room</b><small>${esc(g.name)} · 👥 ${r.players}${r.max ? '/' + r.max : ''}</small></span>
+        <span class="or-text"><b>${esc(r.host)}'s room</b><small><span class="or-game">${esc(g.name)}</span><span>· 👥 ${r.players}${r.max ? '/' + r.max : ''}</span></small></span>
         <span class="or-go">Join</span>
       </button>`).join('');
   }

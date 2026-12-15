@@ -168,7 +168,7 @@ img { max-width: 100%; display: block; }
 .open-list::-webkit-scrollbar { display: none; }
 .open-room {
   --accent: var(--warm);
-  flex: none; display: flex; align-items: center; gap: 10px; min-height: 58px; max-width: 86%; padding: 8px 8px 8px 8px;
+  flex: none; display: flex; align-items: center; gap: 10px; min-height: 58px; max-width: min(88vw, 340px); padding: 8px;
   border-radius: 16px; cursor: pointer; text-align: left; scroll-snap-align: start;
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 24%, transparent), var(--glass));
   border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); color: var(--ink); font: inherit;
@@ -180,7 +180,9 @@ img { max-width: 100%; display: block; }
 .open-room img { flex: none; width: 40px; height: 40px; border-radius: 11px; }
 .or-text { display: grid; min-width: 0; line-height: 1.2; }
 .or-text b { font-weight: 800; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.or-text small { color: var(--ink-soft); font-weight: 700; font-size: .76rem; white-space: nowrap; }
+.or-text small { display: flex; gap: 4px; min-width: 0; color: var(--ink-soft); font-weight: 700; font-size: .76rem; white-space: nowrap; }
+.or-text small > span { flex: none; }
+.or-text small > .or-game { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .or-go {
   flex: none; padding: 8px 12px; border-radius: 11px; font-weight: 900; font-size: .85rem; color: #2a1300;
   background: linear-gradient(180deg, var(--warm), var(--warm-2));
