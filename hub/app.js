@@ -1,5 +1,3 @@
-    // one launcher grid, in section order (Party strategy first), no section text
-    wrap.innerHTML = `<div class="grid">${groups.flatMap((s) => s.games).map((g) => cardHTML(g, i++)).join('')}${soonHTML(i++)}</div>`;
 /* Friend's Night — hub page logic.
  * Reads games.json, draws the cards (grouped in sections), checks each game server (and how many people
  * are playing, for games that report it), and launches games: plain Play, "Continue" your last game, or
@@ -314,7 +312,7 @@
       <button class="open-room" type="button" data-game="${esc(g.id)}" data-room="${esc(r.room)}" style="--accent:${esc(g.accent)}"
         aria-label="Join ${esc(r.host)}'s ${esc(g.name)} room, ${r.players}${r.max ? ' of ' + r.max : ''} players">
         <img src="${esc(g.icon)}" alt="" width="36" height="36" />
-        <span class="or-text"><b>${esc(r.host)}</b><small>👥 ${r.players}${r.max ? '/' + r.max : ''}</small></span>
+        <span class="or-text"><b>${esc(r.host)}</b><small>${esc(g.name)} · ${r.players}${r.max ? '/' + r.max : ''}</small></span>
         <span class="or-go">Join</span>
       </button>`).join('');
   }
