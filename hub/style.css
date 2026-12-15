@@ -269,7 +269,7 @@ html, body { overflow-x: hidden; }
 
 .card-art .tag, .card-art .live {
   position: absolute; bottom: 6px; z-index: 1; padding: 1px 7px; border-radius: 99px;
-  font-size: .64rem; font-weight: 800; line-height: 1.5; background: rgba(10, 8, 30, .6); color: var(--ink-soft);
+  font-size: .72rem; font-weight: 800; line-height: 1.5; background: rgba(10, 8, 30, .6); color: var(--ink-soft);
 }
 .card-art .tag { left: 6px; }
 .card-art .live { right: 6px; color: #ffd38a; }
