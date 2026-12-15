@@ -152,7 +152,7 @@ img { max-width: 100%; display: block; }
   background: rgba(0, 0, 0, .25); color: var(--ink); font: inherit; font-size: 1rem; font-weight: 700; }
 .you input::placeholder { color: var(--ink-dim); font-weight: 600; }
 .you input:focus { outline: none; border-color: var(--warm); }
-.btn.join { flex: none; min-height: 46px; padding: 0 16px; }
+.btn.join { flex: none; gap: 0; min-height: 46px; padding: 0 16px; }
 .wide-only { display: none; }
 .btn.continue { flex: 1 1 100%; --accent: var(--warm); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
 .btn.continue img { width: 24px; height: 24px; border-radius: 7px; }

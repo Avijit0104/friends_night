@@ -51,6 +51,7 @@ Done and live. Lists: Vault Rush, Chor Police Dakat Babu, Ram Shaayam Jadu Madhu
 - **Live counts:** CPDB, RSJM, Vault Rush and Lost Frontier have a `/live` endpoint (Worker, CORS `*`, cached 15 s per Worker instance). Underroot and Chiclet get one on their `hub-name-live` branches (one Durable Object per room there, so rooms report to a small counter object); this hub's `live-underroot-chiclet` branch turns their counts on, so merge it after those games are live (until then the hub just falls back to the plain status check). Sat Guti is peer-to-peer (no server rooms), so no count.
 - **Player filter:** chips 1–8 plus "9+" (games whose max is above 8).
 - **Analytics:** top-level `analyticsToken` in `games.json` turns on Cloudflare Web Analytics (free, no cookies). Empty until the owner creates the site in the Cloudflare dashboard and pastes the token.
+- **Compact look (2026-12-15, phone first):** each game is one compact row (icon with a status dot, name + NEW/Last played badges, one-line tagline, short chips 👥 min–max · ⏱ time · 📱 Sideways · 🔥 live, Play). Tapping the card opens the details sheet (which also shows the tags). Dev games get a NOT READY YET corner ribbon. Player chips are one sideways-scrolling row; name + Join share a row. 1 column on phones, 2-3 on wider screens.
 - CSS: `[hidden]` always wins (it used to be beaten by `.btn`, which showed the Install button when it shouldn't); entrance animations use `backwards` fill so content is visible even if animations never run.
 
 ## Testing Workers locally on this PC
