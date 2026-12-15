@@ -2,8 +2,8 @@
   "_help": "One entry per game; `url` is where Play goes. hosting: 'links' = every game has its own url (now: Cloudflare/Render). 'own-server' = the Oracle setup in GUIDE.md. See README.md → 'Adding a game'. Optional \"stage\": \"dev\" marks a game as in development: a diagonal 'NOT READY YET' on its card and 'In development' instead of 'Ready to play' (Play still works).",
   "hosting": "links",
   "sections": [
-    { "id": "classics", "title": "🪔 Desi classics", "blurb": "The games we grew up playing, now on everyone's phone." },
     { "id": "party", "title": "🎲 Party strategy", "blurb": "Bluff, raid and outsmart your friends." },
+    { "id": "classics", "title": "🪔 Desi classics", "blurb": "The games we grew up playing, now on everyone's phone." },
     { "id": "adventure", "title": "🌲 Adventures", "blurb": "Explore a big world together, in real time." }
   ],
   "analyticsToken": "",
