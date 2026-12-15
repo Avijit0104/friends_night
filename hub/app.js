@@ -204,7 +204,7 @@
           <h2 id="sec-${esc(s.id)}">${esc(s.title)}</h2>
           ${s.blurb ? `<p>${esc(s.blurb)}</p>` : ''}
         </div>
-        <div class="grid">${s.games.map((g) => cardHTML(g, i++)).join('')}${k === groups.length - 1 ? soonHTML(i++) : ''}</div>
+        <div class="grid">${s.games.map((g, j) => cardHTML(g, i++).replace('<article class="card', s.games.length % 2 && j === s.games.length - 1 ? '<article class="card wide' : '<article class="card')).join('')}${k === groups.length - 1 ? soonHTML(i++) : ''}</div>
       </section>`).join('');
     applyFilter();
     // once a card has faded in, drop the entrance animation so later changes can't replay it
