@@ -1,3 +1,5 @@
+    // one launcher grid, in section order (Party strategy first), no section text
+    wrap.innerHTML = `<div class="grid">${groups.flatMap((s) => s.games).map((g) => cardHTML(g, i++)).join('')}${soonHTML(i++)}</div>`;
 /* Friend's Night — hub page logic.
  * Reads games.json, draws the cards (grouped in sections), checks each game server (and how many people
  * are playing, for games that report it), and launches games: plain Play, "Continue" your last game, or
@@ -157,36 +159,27 @@
   // One compact row per game: icon (with the status light on it), name + badges, one-line tagline,
   // a short info line, and Play. Tapping anywhere else on the card opens the details sheet.
   function cardHTML(g, i) {
-    const last = lastPlayed();
-    const badges = [
-      isNew(g) ? '<span class="badge new">NEW</span>' : '',
-      last && last.id === g.id ? '<span class="badge last">Last played</span>' : '',
-    ].join('');
     return `
-    <article class="card${isDev(g) ? ' dev' : ''}" id="card-${esc(g.id)}" style="--accent:${esc(g.accent)};--bg1:${esc(g.bg[0])};--bg2:${esc(g.bg[1])};${cardBg(g)}--in:${(0.3 + i * 0.05).toFixed(2)}s">
-      ${isDev(g) ? '<div class="dev-mark" aria-hidden="true"><span>NOT READY YET</span></div>' : ''}
-      <div class="card-icon" style="--bob:${-i * 0.7}s">
-        <img src="${esc(g.icon)}" alt="" width="58" height="58" />
+    <article class="card${isDev(g) ? ' dev' : ''}" id="card-${esc(g.id)}" style="--accent:${esc(g.accent)};--bg1:${esc(g.bg[0])};--bg2:${esc(g.bg[1])};${cardBg(g)}--in:${(0.25 + i * 0.04).toFixed(2)}s">
+      <div class="card-art" style="--bob:${-i * 0.7}s">
+        <img src="${esc(g.icon)}" alt="" width="96" height="96" />
         <span class="status" data-s="checking"${isDev(g) ? ' data-dev' : ''}><i></i><span class="sr">${statusText.checking}</span></span>
-      </div>
-      <div class="card-text">
-        <h3 class="card-name"><button class="card-open" type="button" data-info="${esc(g.id)}" aria-label="${esc(g.name)}: how to play">${esc(g.name)}</button>${badges}</h3>
-        <p class="card-tag">${esc(g.tagline)}</p>
-      </div>
-      <p class="card-meta">
-        <span>👥 ${people(g)}</span><span>⏱ ${esc(g.time)}</span>${sideways(g) ? '<span>📱 Sideways</span>' : ''}
+        ${isNew(g) ? '<span class="badge new">NEW</span>' : isDev(g) ? '<span class="badge dev">BETA</span>' : ''}
+        <span class="tag">👥 ${people(g)}</span>
         <span class="live" hidden></span>
-        <span class="warn fit" hidden>for ${g.humans[0]}–${g.humans[1]}</span>
-      </p>
-      <a class="btn primary play" href="${esc(gameUrl(g))}" data-play="${esc(g.id)}" aria-label="Play ${esc(g.name)}">Play <span class="arrow">▶</span></a>
+        <span class="fit" hidden></span>
+      </div>
+      <h3 class="card-name">${esc(g.name)}</h3>
+      <a class="play" href="${esc(gameUrl(g))}" data-play="${esc(g.id)}" aria-label="Play ${esc(g.name)}"></a>
+      <button class="card-info" type="button" data-info="${esc(g.id)}" aria-label="${esc(g.name)}: how to play">i</button>
     </article>`;
   }
 
   function soonHTML(i) {
     return `
-    <article class="card soon" style="--in:${(0.3 + i * 0.05).toFixed(2)}s">
-      <span class="cup" aria-hidden="true">🍵</span>
-      <p><b>Next game is brewing…</b> More are on the way.</p>
+    <article class="card soon" style="--in:${(0.25 + i * 0.04).toFixed(2)}s" aria-label="More games coming soon">
+      <div class="card-art"><span class="cup" aria-hidden="true">🍵</span></div>
+      <h3 class="card-name">More soon</h3>
     </article>`;
   }
 
@@ -198,14 +191,8 @@
       .concat([{ id: 'more', title: '✨ More games', blurb: '', games: games.filter((g) => !known.has(g.section)) }])
       .filter((s) => s.games.length);
     let i = 0;
-    wrap.innerHTML = groups.map((s, k) => `
-      <section class="game-section" aria-labelledby="sec-${esc(s.id)}">
-        <div class="section-head" style="--in:${(0.8 + i * 0.1).toFixed(2)}s">
-          <h2 id="sec-${esc(s.id)}">${esc(s.title)}</h2>
-          ${s.blurb ? `<p>${esc(s.blurb)}</p>` : ''}
-        </div>
-        <div class="grid">${s.games.map((g, j) => cardHTML(g, i++).replace('<article class="card', s.games.length % 2 && j === s.games.length - 1 ? '<article class="card wide' : '<article class="card')).join('')}${k === groups.length - 1 ? soonHTML(i++) : ''}</div>
-      </section>`).join('');
+    // one launcher grid, in section order (Party strategy first), no section text
+    wrap.innerHTML = `<div class="grid">${groups.flatMap((s) => s.games).map((g) => cardHTML(g, i++)).join('')}${soonHTML(i++)}</div>`;
     applyFilter();
     // once a card has faded in, drop the entrance animation so later changes can't replay it
     wrap.addEventListener('animationend', (e) => {
@@ -255,7 +242,8 @@
     const rooms = Math.max(0, Number(data && data.rooms) || 0);
     const players = Math.max(0, Number(data && data.players) || 0);
     if (!players) { el.hidden = true; return; }
-    el.textContent = `🔥 ${players} playing` + (rooms > 1 ? ` in ${rooms} rooms` : '');
+    el.textContent = `🔥 ${players}`;
+    el.title = `${players} playing` + (rooms > 1 ? ` in ${rooms} rooms` : '');
     el.hidden = false;
   }
 
@@ -326,8 +314,7 @@
       <button class="open-room" type="button" data-game="${esc(g.id)}" data-room="${esc(r.room)}" style="--accent:${esc(g.accent)}"
         aria-label="Join ${esc(r.host)}'s ${esc(g.name)} room, ${r.players}${r.max ? ' of ' + r.max : ''} players">
         <img src="${esc(g.icon)}" alt="" width="36" height="36" />
-        <span class="or-text"><b>${esc(r.host)}'s room</b><small>${esc(g.name)}</small></span>
-        <span class="or-seats">👥 ${r.players}${r.max ? '/' + r.max : ''}</span>
+        <span class="or-text"><b>${esc(r.host)}</b><small>👥 ${r.players}${r.max ? '/' + r.max : ''}</small></span>
         <span class="or-go">Join</span>
       </button>`).join('');
   }
