@@ -71,3 +71,4 @@ The hub was the reason all the games moved to Cloudflare Workers (free, no card,
 ## Sensible next steps
 
 Keep `games.json` current as games change status (e.g. flip `stage` off when a game is ready). Keep editing `friends_night`, not the duplicate. Possible next: `#name=` support + `/live` in Underroot and Chiclet; analytics token from the owner.
+- Open rooms (2026-12-15): each game's `/live` may add `"open": [{room, host, players, max}]` for rooms whose host turned on "🌍 Let anyone join" (off by default) and that are still in the lobby with a free seat. The hub shows them in a sideways "Open rooms" strip above the player picker; tapping one launches `<game>?room=CODE#name=…`. Live counts refresh every 30 s. Sat Guti is peer-to-peer and has no list.

@@ -247,7 +247,9 @@
   }
 
   // "live": a path on the game (e.g. /live) answering {"rooms": n, "players": m} with CORS allowed.
+  // It may also carry "open": rooms whose host switched on "Let anyone join", still waiting in the lobby.
   function setLive(id, data) {
+    setOpenRooms(id, data && data.open);
     const el = $(`#card-${CSS.escape(id)} .live`);
     if (!el) return;
     const rooms = Math.max(0, Number(data && data.rooms) || 0);
@@ -292,6 +294,38 @@
   }
 
   function checkAll() { games.forEach(check); }
+
+  /* ---------------- open rooms: waiting rooms anyone may join ---------------- */
+  const openRooms = {}; // game id -> [{room, host, players, max}]
+  function setOpenRooms(id, list) {
+    const clean = (Array.isArray(list) ? list : []).map((r) => ({
+      room: String(r && r.room || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8),
+      host: String(r && r.host || 'Host').slice(0, 16) || 'Host',
+      players: Math.max(0, Number(r && r.players) || 0),
+      max: Math.max(0, Number(r && r.max) || 0),
+    })).filter((r) => r.room && (!r.max || r.players < r.max)).slice(0, 8);
+    const before = JSON.stringify(openRooms[id] || []);
+    openRooms[id] = clean;
+    if (JSON.stringify(clean) !== before) renderOpenRooms();
+  }
+  function renderOpenRooms() {
+    const wrap = $('#open-rooms'), list = $('#open-list');
+    if (!wrap || !list) return;
+    const all = [];
+    games.forEach((g) => (openRooms[g.id] || []).forEach((r) => all.push({ g, r })));
+    wrap.hidden = !all.length;
+    list.innerHTML = all.map(({ g, r }) => `
+      <button class="open-room" type="button" data-game="${esc(g.id)}" data-room="${esc(r.room)}" style="--accent:${esc(g.accent)}"
+        aria-label="Join ${esc(r.host)}'s ${esc(g.name)} room, ${r.players}${r.max ? ' of ' + r.max : ''} players">
+        <img src="${esc(g.icon)}" alt="" width="40" height="40" />
+        <span class="or-text"><b>${esc(r.host)}'s room</b><small>${esc(g.name)} · 👥 ${r.players}${r.max ? '/' + r.max : ''}</small></span>
+        <span class="or-go">Join</span>
+      </button>`).join('');
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('.open-room');
+    if (b) launch(b.dataset.game, b, { room: b.dataset.room });
+  });
 
   /* ---------------- sheets ---------------- */
   let lastFocus = null;
@@ -533,7 +567,7 @@
       startAnalytics(data.analyticsToken);
       checkAll();
       // keep the lights (and player counts) honest while the page is open
-      setInterval(() => { if (!document.hidden) checkAll(); }, 60000);
+      setInterval(() => { if (!document.hidden) checkAll(); }, 30000);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAll(); });
     })
     .catch(() => {

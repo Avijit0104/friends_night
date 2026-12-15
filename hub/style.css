@@ -157,6 +157,35 @@ img { max-width: 100%; display: block; }
 .btn.continue { flex: 1 1 100%; --accent: var(--warm); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
 .btn.continue img { width: 24px; height: 24px; border-radius: 7px; }
 
+/* open rooms: waiting rooms whose host lets anyone join, one row that scrolls sideways */
+.open-rooms { max-width: 560px; margin: 0 auto 14px; animation: up .6s var(--ease-out) backwards; }
+.open-rooms > p { margin: 0 4px 6px; font-weight: 800; color: var(--ink-soft); font-size: .8rem; }
+.open-hint { color: var(--ink-dim); font-weight: 700; margin-left: 4px; }
+.open-list {
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 6px; margin: -4px 0;
+  scroll-snap-type: x proximity;
+}
+.open-list::-webkit-scrollbar { display: none; }
+.open-room {
+  --accent: var(--warm);
+  flex: none; display: flex; align-items: center; gap: 10px; min-height: 58px; max-width: 86%; padding: 8px 8px 8px 8px;
+  border-radius: 16px; cursor: pointer; text-align: left; scroll-snap-align: start;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 24%, transparent), var(--glass));
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); color: var(--ink); font: inherit;
+  animation: pop .5s var(--ease-spring) backwards;
+  transition: transform .2s var(--ease-spring);
+}
+.open-room:hover { transform: translateY(-2px); }
+.open-room:active { transform: scale(.97); }
+.open-room img { flex: none; width: 40px; height: 40px; border-radius: 11px; }
+.or-text { display: grid; min-width: 0; line-height: 1.2; }
+.or-text b { font-weight: 800; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.or-text small { color: var(--ink-soft); font-weight: 700; font-size: .76rem; white-space: nowrap; }
+.or-go {
+  flex: none; padding: 8px 12px; border-radius: 11px; font-weight: 900; font-size: .85rem; color: #2a1300;
+  background: linear-gradient(180deg, var(--warm), var(--warm-2));
+}
+
 /* player-count picker: one row that scrolls sideways */
 .picker {
   display: flex; align-items: center; gap: 8px; max-width: 560px; margin: 0 auto 18px;
