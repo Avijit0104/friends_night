@@ -45,9 +45,14 @@
       <button class="btn ghost continue" id="continue-btn" type="button" hidden></button>
     </section>
 
-    <section class="open-rooms" id="open-rooms" aria-labelledby="open-label" hidden>
-      <p id="open-label"><span aria-hidden="true">🌍</span> Open rooms <span class="open-hint">Hosts let anyone join these</span></p>
+    <section class="open-rooms" id="open-rooms" aria-labelledby="open-label">
+      <div class="open-head">
+        <h2 id="open-label"><span class="open-dot" aria-hidden="true"></span>Open rooms</h2>
+        <span class="open-count" id="open-count"></span>
+      </div>
       <div class="open-list" id="open-list"></div>
+      <p class="open-empty" id="open-empty">No open rooms right now. Hosts can tap <b>🌍 Let anyone join</b> in their game's lobby to show up here.</p>
+      <button class="open-more" id="open-more" type="button" hidden></button>
     </section>
 
     <section class="picker" aria-labelledby="picker-label">

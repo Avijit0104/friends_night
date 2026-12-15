@@ -308,20 +308,32 @@
     openRooms[id] = clean;
     if (JSON.stringify(clean) !== before) renderOpenRooms();
   }
+  let openExpanded = false;
+  const OPEN_SHOW = 3; // rows shown before "Show more"
   function renderOpenRooms() {
-    const wrap = $('#open-rooms'), list = $('#open-list');
-    if (!wrap || !list) return;
+    const list = $('#open-list');
+    if (!list) return;
     const all = [];
     games.forEach((g) => (openRooms[g.id] || []).forEach((r) => all.push({ g, r })));
-    wrap.hidden = !all.length;
-    list.innerHTML = all.map(({ g, r }) => `
+    const shown = openExpanded ? all : all.slice(0, OPEN_SHOW);
+    $('#open-empty').hidden = all.length > 0;
+    $('#open-count').textContent = all.length ? String(all.length) : '';
+    $('#open-rooms').classList.toggle('has-rooms', all.length > 0);
+    const more = $('#open-more');
+    more.hidden = all.length <= OPEN_SHOW;
+    more.textContent = openExpanded ? 'Show fewer' : `Show ${all.length - OPEN_SHOW} more`;
+    list.innerHTML = shown.map(({ g, r }) => `
       <button class="open-room" type="button" data-game="${esc(g.id)}" data-room="${esc(r.room)}" style="--accent:${esc(g.accent)}"
         aria-label="Join ${esc(r.host)}'s ${esc(g.name)} room, ${r.players}${r.max ? ' of ' + r.max : ''} players">
-        <img src="${esc(g.icon)}" alt="" width="40" height="40" />
-        <span class="or-text"><b>${esc(r.host)}'s room</b><small><span class="or-game">${esc(g.name)}</span><span>· 👥 ${r.players}${r.max ? '/' + r.max : ''}</span></small></span>
+        <img src="${esc(g.icon)}" alt="" width="36" height="36" />
+        <span class="or-text"><b>${esc(r.host)}'s room</b><small>${esc(g.name)}</small></span>
+        <span class="or-seats">👥 ${r.players}${r.max ? '/' + r.max : ''}</span>
         <span class="or-go">Join</span>
       </button>`).join('');
   }
+  document.addEventListener('click', (e) => {
+    if (e.target.closest && e.target.closest('#open-more')) { openExpanded = !openExpanded; renderOpenRooms(); }
+  });
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('.open-room');
     if (b) launch(b.dataset.game, b, { room: b.dataset.room });
