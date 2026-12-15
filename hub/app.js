@@ -189,8 +189,12 @@
       .concat([{ id: 'more', title: '✨ More games', blurb: '', games: games.filter((g) => !known.has(g.section)) }])
       .filter((s) => s.games.length);
     let i = 0;
-    // one launcher grid, in section order (Party strategy first), no section text
-    wrap.innerHTML = `<div class="grid">${groups.flatMap((s) => s.games).map((g) => cardHTML(g, i++)).join('')}${soonHTML(i++)}</div>`;
+    // launcher tiles grouped by category (Party strategy first): a short heading, no blurb
+    wrap.innerHTML = groups.map((s, k) => `
+      <section class="game-section" aria-labelledby="sec-${esc(s.id)}">
+        <h2 class="section-title" id="sec-${esc(s.id)}">${esc(s.title)}</h2>
+        <div class="grid">${s.games.map((g) => cardHTML(g, i++)).join('')}${k === groups.length - 1 ? soonHTML(i++) : ''}</div>
+      </section>`).join('');
     applyFilter();
     // once a card has faded in, drop the entrance animation so later changes can't replay it
     wrap.addEventListener('animationend', (e) => {
