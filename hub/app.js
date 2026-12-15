@@ -174,7 +174,7 @@
         <p class="card-tag">${esc(g.tagline)}</p>
       </div>
       <p class="card-meta">
-        <span>👥 ${people(g)}</span><span>⏱ ${esc(g.time)}</span>${sideways(g) ? '<span>📱 Sideways</span>' : ''}${isDev(g) ? '<span class="dev-tag">🚧 In development</span>' : ''}
+        <span>👥 ${people(g)}</span><span>⏱ ${esc(g.time)}</span>${sideways(g) ? '<span>📱 Sideways</span>' : ''}
         <span class="live" hidden></span>
         <span class="warn fit" hidden>for ${g.humans[0]}–${g.humans[1]}</span>
       </p>
