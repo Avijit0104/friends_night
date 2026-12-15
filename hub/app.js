@@ -63,7 +63,7 @@
       const b = document.createElement('i');
       b.className = 'bulb';
       b.style.left = (p.x / 1200) * 100 + '%';
-      b.style.top = (p.y / 140) * 120 + 'px';
+      b.style.top = (p.y / 140) * (svg.getBoundingClientRect().height || 120) + 'px';
       b.style.setProperty('--c', colors[i % colors.length]);
       b.style.setProperty('--on', (0.15 + i * 0.05).toFixed(2) + 's');
       bulbs.appendChild(b);
@@ -150,6 +150,12 @@
   // sheets and the launch screen use the last (darkest) two colours, so their text stays readable
   const darkPair = (g) => g.bg.slice(-2);
 
+  // compact "who can play" for the card: 👥 4–8 (the long seats text stays in the details sheet)
+  const people = (g) => (g.humans[0] === g.humans[1] ? `${g.humans[0]}` : `${g.humans[0]}–${g.humans[1]}`);
+  const sideways = (g) => (g.hints || []).some((h) => /sideways|landscape/i.test(h));
+
+  // One compact row per game: icon (with the status light on it), name + badges, one-line tagline,
+  // a short info line, and Play. Tapping anywhere else on the card opens the details sheet.
   function cardHTML(g, i) {
     const last = lastPlayed();
     const badges = [
@@ -157,37 +163,30 @@
       last && last.id === g.id ? '<span class="badge last">Last played</span>' : '',
     ].join('');
     return `
-    <article class="card${isDev(g) ? ' dev' : ''}" id="card-${esc(g.id)}" style="--accent:${esc(g.accent)};--bg1:${esc(g.bg[0])};--bg2:${esc(g.bg[1])};${cardBg(g)}--in:${(0.9 + i * 0.1).toFixed(2)}s">
+    <article class="card${isDev(g) ? ' dev' : ''}" id="card-${esc(g.id)}" style="--accent:${esc(g.accent)};--bg1:${esc(g.bg[0])};--bg2:${esc(g.bg[1])};${cardBg(g)}--in:${(0.3 + i * 0.05).toFixed(2)}s">
       ${isDev(g) ? '<div class="dev-mark" aria-hidden="true"><span>NOT READY YET</span></div>' : ''}
-      ${badges ? `<div class="badges">${badges}</div>` : ''}
-      <div class="card-top">
-        <div class="card-icon" style="--bob:${-i * 0.7}s"><img src="${esc(g.icon)}" alt="" width="72" height="72" /></div>
-        <h3 class="card-name">${esc(g.name)}${g.short ? `<small>${esc(g.short)}</small>` : ''}</h3>
+      <div class="card-icon" style="--bob:${-i * 0.7}s">
+        <img src="${esc(g.icon)}" alt="" width="58" height="58" />
+        <span class="status" data-s="checking"${isDev(g) ? ' data-dev' : ''}><i></i><span class="sr">${statusText.checking}</span></span>
       </div>
-      <p class="card-tag">${esc(g.tagline)}</p>
-      <p class="live" hidden></p>
-      <div class="meta">
-        <span>👥 ${esc(g.seats)}</span>
-        <span>⏱ ${esc(g.time)}</span>
-        ${g.tags.map((t) => `<span>${esc(t)}</span>`).join('')}
-        ${(g.hints || []).map((h) => `<span class="hint">${esc(h)}</span>`).join('')}
-        <span class="warn fit" hidden>${g.humans[0]}–${g.humans[1]} people</span>
+      <div class="card-text">
+        <h3 class="card-name"><button class="card-open" type="button" data-info="${esc(g.id)}" aria-label="${esc(g.name)}: how to play">${esc(g.name)}</button>${badges}</h3>
+        <p class="card-tag">${esc(g.tagline)}</p>
       </div>
-      <div class="card-foot">
-        <span class="status" data-s="checking"${isDev(g) ? ' data-dev' : ''}><i></i><span>${statusText.checking}</span></span>
-        <button class="btn ghost" type="button" data-info="${esc(g.id)}" aria-label="How to play ${esc(g.name)}">ⓘ</button>
-        <a class="btn primary play" href="${esc(gameUrl(g))}" data-play="${esc(g.id)}">Play <span class="arrow">→</span></a>
-      </div>
+      <p class="card-meta">
+        <span>👥 ${people(g)}</span><span>⏱ ${esc(g.time)}</span>${sideways(g) ? '<span>📱 Sideways</span>' : ''}${isDev(g) ? '<span class="dev-tag">🚧 In development</span>' : ''}
+        <span class="live" hidden></span>
+        <span class="warn fit" hidden>for ${g.humans[0]}–${g.humans[1]}</span>
+      </p>
+      <a class="btn primary play" href="${esc(gameUrl(g))}" data-play="${esc(g.id)}" aria-label="Play ${esc(g.name)}">Play <span class="arrow">▶</span></a>
     </article>`;
   }
 
   function soonHTML(i) {
     return `
-    <article class="card soon" style="--in:${(0.9 + i * 0.1).toFixed(2)}s">
-      <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="cup" aria-hidden="true">🍵</div>
-      <h3>Next game is brewing…</h3>
-      <p>More games are on the way. Check back soon!</p>
+    <article class="card soon" style="--in:${(0.3 + i * 0.05).toFixed(2)}s">
+      <span class="cup" aria-hidden="true">🍵</span>
+      <p><b>Next game is brewing…</b> More are on the way.</p>
     </article>`;
   }
 
@@ -231,8 +230,8 @@
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
-      card.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
+      card.style.setProperty('--ry', (x * 3).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg');
     });
     wrap.addEventListener('pointerout', (e) => {
       const card = e.target.closest('.card');
@@ -244,7 +243,7 @@
   function setStatus(id, s) {
     status[id] = s;
     const el = $(`#card-${CSS.escape(id)} .status`);
-    if (el) { el.dataset.s = s; el.lastElementChild.textContent = statusLabel(byId(id), s); }
+    if (el) { el.dataset.s = s; el.lastElementChild.textContent = statusLabel(byId(id), s); el.title = statusLabel(byId(id), s); }
   }
 
   // "live": a path on the game (e.g. /live) answering {"rooms": n, "players": m} with CORS allowed.
@@ -254,8 +253,7 @@
     const rooms = Math.max(0, Number(data && data.rooms) || 0);
     const players = Math.max(0, Number(data && data.players) || 0);
     if (!players) { el.hidden = true; return; }
-    el.textContent = `🔥 ${players} ${players === 1 ? 'person' : 'people'} playing now` +
-      (rooms > 1 ? ` · ${rooms} rooms` : '');
+    el.textContent = `🔥 ${players} playing` + (rooms > 1 ? ` in ${rooms} rooms` : '');
     el.hidden = false;
   }
 
@@ -327,7 +325,7 @@
       </div>
       ${isDev(g) ? '<p class="dev-note">🚧 <b>In development.</b> You can play it, but it isn\'t finished yet.</p>' : ''}
       <p>${esc(g.about)}</p>
-      <div class="meta"><span>👥 ${esc(g.seats)}</span><span>⏱ ${esc(g.time)}</span>${(g.hints || []).map((h) => `<span class="hint">${esc(h)}</span>`).join('')}</div>
+      <div class="meta"><span>👥 ${esc(g.seats)}</span><span>⏱ ${esc(g.time)}</span>${g.tags.map((t) => `<span>${esc(t)}</span>`).join('')}${(g.hints || []).map((h) => `<span class="hint">${esc(h)}</span>`).join('')}</div>
       <h3>How to play</h3>
       <ul class="howto">${g.howTo.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
       ${g.screenshots.length ? `<h3>Screenshots</h3><div class="shots">${g.screenshots.map((s, i) => `<img src="${esc(s)}" alt="${esc(g.name)} screenshot ${i + 1}" loading="lazy" />`).join('')}</div>` : ''}

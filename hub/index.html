@@ -33,22 +33,20 @@
     <header class="hero">
       <p class="eyebrow">Tonight's line-up 🌙</p>
       <h1 class="title"><span>Friend's</span> <span>Night</span></h1>
-      <p class="sub">Grab your phones, pick a game and share the room code. Short of friends? Bots fill the empty seats.</p>
+      <p class="sub">Pick a game, share the room code. Short of friends? Bots fill the empty seats.</p>
     </header>
 
     <section class="quick" aria-label="Quick start">
       <div class="you">
         <label for="you-name">Your name</label>
-        <input id="you-name" type="text" autocomplete="nickname" spellcheck="false" placeholder="Type it once, games fill it in" />
+        <input id="you-name" type="text" autocomplete="nickname" spellcheck="false" placeholder="Type it once" />
       </div>
-      <div class="quick-btns">
-        <button class="btn primary" id="join-btn" type="button">🔑 Join a friend's game</button>
-        <button class="btn ghost continue" id="continue-btn" type="button" hidden></button>
-      </div>
+      <button class="btn primary join" id="join-btn" type="button" aria-label="Join a friend's game">🔑 Join<span class="wide-only">&nbsp;a friend's game</span></button>
+      <button class="btn ghost continue" id="continue-btn" type="button" hidden></button>
     </section>
 
     <section class="picker" aria-labelledby="picker-label">
-      <p id="picker-label">How many of you are playing?</p>
+      <p id="picker-label"><span aria-hidden="true">👥</span> Players</p>
       <div class="chips" role="radiogroup" aria-labelledby="picker-label" id="chips"></div>
     </section>
 
