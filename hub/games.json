@@ -4,7 +4,8 @@
   "sections": [
     { "id": "party", "title": "🎲 Party strategy", "blurb": "Bluff, raid and outsmart your friends." },
     { "id": "classics", "title": "🪔 Desi classics", "blurb": "The games we grew up playing, now on everyone's phone." },
-    { "id": "adventure", "title": "🌲 Adventures", "blurb": "Explore a big world together, in real time." }
+    { "id": "adventure", "title": "🌲 Adventures", "blurb": "Explore a big world together, in real time." },
+    { "id": "racing", "title": "🏁 Races", "blurb": "Fast 3D races against your friends, live on the same track." }
   ],
   "analyticsToken": "",
   "games": [
@@ -246,6 +247,38 @@
       "subdomain": "baraf-jal",
       "url": "https://baraf-jal.avibose000.workers.dev",
       "repo": "https://github.com/Avijit0104/baraf_jal.git",
+      "branch": "main",
+      "health": "/healthz",
+      "live": "/live"
+    },
+    {
+      "id": "lane-runner",
+      "name": "Lane Runner",
+      "short": "Lane Runner",
+      "stage": "dev",
+      "tagline": "Jump · Slide · Switch lanes · Outrun the road roller",
+      "about": "A 3D street race with the same kids as Chiclet and Baraf Jal. Everyone runs down one four-lane festival street at the same time: jump hurdles, slide under banners, dodge carts, grab power-ups and bump past your friends, while a runaway road roller closes in from behind. Race everyone for themselves or Red vs Blue. Play solo with bots or make a room for friends.",
+      "howTo": [
+        "👆 Swipe up to jump, down to slide, left or right to change lane. On a computer: arrow keys.",
+        "⚡ Grab power boxes: boost, shield, or crates dropped in the other lanes behind you. Tap to use.",
+        "💥 Touch another runner in your lane and you both stumble a little.",
+        "🚜 Don't let the road roller catch you, or you're out of that race.",
+        "🏆 12 points for 1st, 9 for 2nd, 7 for 3rd and so on, plus coins. Most points after the last race wins."
+      ],
+      "humans": [1, 8],
+      "seats": "2–8 runners · bots fill seats",
+      "time": "3–8 min",
+      "tags": ["3D", "Racing", "Multiplayer"],
+      "section": "racing",
+      "added": "2026-12-19",
+      "hints": ["📱 Turn your phone sideways", "⚡ Best on newer phones"],
+      "accent": "#ffb347",
+      "bg": ["#5a2a4a", "#1a0a1e"],
+      "icon": "games/lane-runner/icon.svg",
+      "screenshots": [],
+      "subdomain": "lane-runner",
+      "url": "https://lane-runner.avibose000.workers.dev",
+      "repo": "https://github.com/Avijit0104/lane_runner.git",
       "branch": "main",
       "health": "/healthz",
       "live": "/live"
