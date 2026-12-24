@@ -282,6 +282,36 @@
       "branch": "main",
       "health": "/healthz",
       "live": "/live"
+    },
+    {
+      "id": "spark-rush",
+      "name": "Spark Rush",
+      "short": "Spark Rush",
+      "tagline": "Hold to fly · Flick to dodge · Catch the spark",
+      "about": "A 3D flying chase. Everyone flies through the same course at the same time, chasing one spark that never stays still. Catch it and hold on as long as you can while the others try to knock it out of your hands, and the whole world changes each time it is caught. Fly solo, or make a room for friends and bots.",
+      "howTo": [
+        "👆 Hold anywhere and drag to fly. Let go to glide and recharge your light. On a computer: hold the mouse.",
+        "💨 Flick to dodge. On a computer: flick the mouse or press Space.",
+        "✨ Touch the spark to catch it. Bumping into an obstacle makes you drop it.",
+        "⚔️ Flick into whoever has the spark to steal it.",
+        "🏆 Whoever holds the spark the longest in 2 minutes wins."
+      ],
+      "humans": [1, 8],
+      "seats": "2–8 flyers · bots fill seats",
+      "time": "2 min a chase",
+      "tags": ["3D", "Flying", "Multiplayer"],
+      "section": "racing",
+      "added": "2026-12-24",
+      "accent": "#ffc45a",
+      "bg": ["#2a1f5e", "#171038"],
+      "icon": "games/spark-rush/icon.svg",
+      "screenshots": [],
+      "subdomain": "spark-rush",
+      "url": "https://spark-rush.avibose000.workers.dev",
+      "repo": "https://github.com/Avijit0104/spark_rush_avi.git",
+      "branch": "main",
+      "health": "/healthz",
+      "live": "/live"
     }
   ]
 }
