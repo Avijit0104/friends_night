@@ -11,7 +11,7 @@
 
 ## Status
 
-Done and live. Lists: Vault Rush, Chor Police Dakat Babu, Ram Shaayam Jadu Madhu, The Lost Frontier, Sat Guti, Chiclet (added 2026-12-12), Baraf Jal (added 2026-12-13), Lane Runner (in development, added 2026-12-19), Spark Rush (added 2026-12-24, next to Lane Runner in Races). Underroot was taken off the hub on 2026-12-29 at the owner's request (its own repo and Worker are untouched). *Developed by Avijit Bose.*
+Done and live. Lists: Vault Rush, Chor Police Dakat Babu, Ram Shaayam Jadu Madhu, The Lost Frontier, Sat Guti, Chiclet (added 2026-12-12), Baraf Jal (added 2026-12-13), Lane Runner (in development, added 2026-12-19), Spark Rush (added 2026-12-24, next to Lane Runner in Races), Double Take (in development, added 2026-12-29, after The Lost Frontier in Adventures). Underroot was taken off the hub on 2026-12-29 at the owner's request (its own repo and Worker are untouched). *Developed by Avijit Bose.*
 
 ## ⚠ Duplicate checkout
 
@@ -35,6 +35,7 @@ Done and live. Lists: Vault Rush, Chor Police Dakat Babu, Ram Shaayam Jadu Madhu
 | Chiclet | https://chiclet.avibose000.workers.dev |
 | Baraf Jal | https://baraf-jal.avibose000.workers.dev |
 | Lane Runner (in development) | https://lane-runner.avibose000.workers.dev |
+| Double Take (in development) | https://double-take.avibose000.workers.dev |
 | Spark Rush | https://spark-rush.avibose000.workers.dev (repo `Avijit0104/spark_rush_avi`; has `/healthz`, `/live` with open rooms, `?room=`, `#name=`) |
 
 ## Adding a game (the main task here)

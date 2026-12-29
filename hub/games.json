@@ -130,6 +130,38 @@
       "live": "/live"
     },
     {
+      "id": "double-take",
+      "name": "Double Take",
+      "short": "Double Take",
+      "stage": "dev",
+      "tagline": "Two cousins · One old bari · Every puzzle needs you both",
+      "about": "A 3D co-op mystery. On a power-cut night, Avi and his cousin Titun sneak into the crumbling Roy Chowdhury bari behind Mami's house to find the zamindar's hidden chest. Avi is heavy and stomps, pushes and holds; Titun is light, glides on Mami's umbrella and her lamp shows hidden steps. Play with a friend on two phones, or alone with the other cousin as a helper you can switch to any time. Progress saves at every checkpoint.",
+      "howTo": [
+        "👫 Each player is one cousin. Alone, the other cousin is a helper bot, and Switch swaps who you play.",
+        "🏋️ Avi stomps loose stones and rotten boards, pushes statues and holds heavy levers.",
+        "☂️ Titun glides (hold Jump in the air), squeezes through bars, and her lamp shows hidden steps.",
+        "🤝 Some locks need you both at the same moment: hold Power together on two chains, portraits or keys.",
+        "📜 Find the diary pages to follow the zamindar's trail. Chapters 1 to 3 are open, more are coming."
+      ],
+      "humans": [1, 2],
+      "seats": "2 cousins · helper bot when alone",
+      "time": "3 chapters so far · saves as you go",
+      "tags": ["3D", "Co-op", "Puzzle"],
+      "section": "adventure",
+      "added": "2026-12-29",
+      "hints": ["📱 Turn your phone sideways", "🤝 Best with a friend"],
+      "accent": "#f2b35b",
+      "bg": ["#2a1f3d", "#0d0a16"],
+      "icon": "games/double-take/icon.svg",
+      "screenshots": [],
+      "subdomain": "double-take",
+      "url": "https://double-take.avibose000.workers.dev",
+      "repo": "https://github.com/Avijit0104/double_take.git",
+      "branch": "main",
+      "health": "/healthz",
+      "live": "/live"
+    },
+    {
       "id": "sat-guti",
       "name": "Sat Guti",
       "short": "7 Guti",
