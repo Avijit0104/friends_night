@@ -162,7 +162,7 @@
       <div class="card-art" style="--bob:${-i * 0.7}s">
         <img src="${esc(g.icon)}" alt="" width="96" height="96" />
         <span class="status" data-s="checking"${isDev(g) ? ' data-dev' : ''}><i></i><span class="sr">${statusText.checking}</span></span>
-        ${isNew(g) ? '<span class="badge new">NEW</span>' : isDev(g) ? '<span class="badge dev">BETA</span>' : ''}
+        ${g.badge ? `<span class="badge dev">${esc(g.badge)}</span>` : isNew(g) ? '<span class="badge new">NEW</span>' : isDev(g) ? '<span class="badge dev">BETA</span>' : ''}
         <span class="tag">👥 ${people(g)}</span>
         <span class="live" hidden></span>
         <span class="fit" hidden></span>

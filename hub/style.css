@@ -276,7 +276,7 @@ html, body { overflow-x: hidden; }
 .card-art .fit { display: none !important; }
 .card-art .badge { position: absolute; top: 7px; left: 24px; z-index: 1; }
 
-.badge { padding: 1px 6px; border-radius: 99px; font-family: var(--font-body); font-size: .56rem; font-weight: 900; letter-spacing: .07em; line-height: 1.5; }
+.badge { white-space: nowrap; padding: 1px 6px; border-radius: 99px; font-family: var(--font-body); font-size: .56rem; font-weight: 900; letter-spacing: .07em; line-height: 1.5; }
 .badge.new { color: #2a1300; background: linear-gradient(180deg, #fff2b0, #ffc94a); box-shadow: 0 0 14px rgba(255, 201, 74, .55);
   animation: new-glow 2.4s ease-in-out infinite; }
 .badge.dev { color: #2a1300; background: repeating-linear-gradient(-45deg, #ffc94a 0 6px, #ffb02e 6px 12px); }
