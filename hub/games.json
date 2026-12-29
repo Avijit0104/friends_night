@@ -130,37 +130,6 @@
       "live": "/live"
     },
     {
-      "id": "underroot",
-      "name": "Underroot",
-      "short": "Jungle Expedition",
-      "stage": "dev",
-      "tagline": "Lost in Greenfall Basin. Make camp before nightfall!",
-      "about": "A 3D jungle expedition in Bengali. Search Greenfall Basin, follow the trail through the giant root arch, pitch your tent before dark and find your way back to camp. Stranded at night? Signal for rescue or wait for dawn. Play solo or with friends. This is an early prototype, so things may change or break.",
-      "howTo": [
-        "📱 Turn your phone sideways to play.",
-        "⌨️ On a computer: WASD to move, Shift to run, Space to jump, E to use, drag to look.",
-        "🧭 Follow the objective at the top: search the jungle and take the trail north.",
-        "⛺ Before night falls, find a flat, safe spot and tap Camp (C) to pitch your tent and light a fire.",
-        "🔦 Stranded in the dark? Signal for help or wait for the morning light."
-      ],
-      "humans": [1, 6],
-      "seats": "1–6 players · co-op",
-      "time": "Early prototype",
-      "tags": ["3D", "Adventure", "Bengali"],
-      "section": "adventure",
-      "added": "2026-11-11",
-      "hints": ["📱 Turn your phone sideways", "⚡ Best on newer phones"],
-      "accent": "#ffc65c",
-      "bg": ["#f7b45a", "#e27a55", "#a24f7e", "#4a3684", "#1b1d5a", "#0b0f2e"],
-      "bgAngle": 205,
-      "icon": "games/underroot/icon.svg",
-      "screenshots": ["games/underroot/1-menu.webp", "games/underroot/2-jungle.webp"],
-      "subdomain": "underroot",
-      "url": "https://under-root.avibose000.workers.dev",
-      "health": "/",
-      "live": "/live"
-    },
-    {
       "id": "sat-guti",
       "name": "Sat Guti",
       "short": "7 Guti",
