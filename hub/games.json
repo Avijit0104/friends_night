@@ -167,12 +167,12 @@
       "name": "Sat Guti",
       "short": "7 Guti",
       "tagline": "Knock the stones · Dodge the ball · Rebuild the tower",
-      "about": "A 3D action sports game based on the traditional Bengali street game Sat Guti (Seven Stones / Pittu / Lagori). Two teams face off: knock down the 7 stacked stones, scatter across the village field, and dodge incoming throws while rebuilding the tower. Play solo against AI bots or host a room with friends.",
+      "about": "A 3D action game based on the Bengali street game Sat Guti (Seven Stones / Pittu / Lagori). Play as one of the nine kids (Avijit, Titun, Vombol, Lullu, Bisu, Kanu, Munu, Suvo, Guddu) on a sunny village field. Knock down the 7 stacked stones, scatter, and rebuild the stack while the other team tries to hit you with the ball. Play solo against bots or host a room with friends; online play is smooth even with many players.",
       "howTo": [
-        "🎯 Throw Phase: Charge power and throw the ball from behind the line to knock down the 7 stones.",
-        "🏃 Scramble Phase: Attackers rush to gather scattered stones and rebuild the stack from largest to smallest.",
-        "⚾ Defenders Strike: Defenders grab the bouncing ball and throw to eliminate attackers before the tower is built.",
-        "🛡️ Dodge & Win: Duck behind trees and obstacles to dodge throws. Rebuilding the stack or eliminating all attackers wins points!"
+        "🎯 Throw: press THROW and slide your finger up for more power (on a computer, hold the mouse or F). Slide sideways to aim.",
+        "🟢 The dotted path shows where the ball goes: green on the stack, red on a player. Full power is strongest but shakes your aim.",
+        "🏃 Rebuild: the throwing team gathers the scattered stones and stacks them biggest to smallest.",
+        "⚾ Dodge: the other team grabs the ball and throws to knock you out. Hide behind trees and haystacks; let go back on the button to cancel a throw."
       ],
       "humans": [1, 14],
       "seats": "2v2 to 7v7 · bots fill seats",
@@ -184,7 +184,7 @@
       "accent": "#ff6b35",
       "bg": ["#421a10", "#140804"],
       "icon": "games/sat-guti/icon.svg",
-      "screenshots": ["games/sat-guti/1-menu.webp", "games/sat-guti/2-game.webp"],
+      "screenshots": ["games/sat-guti/1-kids.webp", "games/sat-guti/2-throw.webp"],
       "subdomain": "sat-guti",
       "url": "https://7-guti.avibose000.workers.dev",
       "repo": "https://github.com/Avijit0104/7_guti.git",
