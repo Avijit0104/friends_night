@@ -167,12 +167,12 @@
       "name": "Sat Guti",
       "short": "7 Guti",
       "tagline": "Knock the stones · Dodge the ball · Rebuild the tower",
-      "about": "A 3D action game based on the Bengali street game Sat Guti (Seven Stones / Pittu / Lagori). Play as one of the nine kids (Avijit, Titun, Vombol, Lullu, Bisu, Kanu, Munu, Suvo, Guddu) on a sunny village field. Knock down the 7 stacked stones, scatter, and rebuild the stack while the other team tries to hit you with the ball. Play solo against bots or host a room with friends; online play is smooth even with many players.",
+      "about": "A 3D action game based on the Bengali street game Sat Guti (Seven Stones / Pittu / Lagori). Play as one of eleven kids (Avijit, Titun, Vombol, Lullu, Bisu, Kanu, Munu, Suvo, Guddu, Koli, Priyanka) on a dusty para ground at golden hour, with a banyan tree, a pond and friends cheering from the rok. Knock down the 7 stacked stones, scatter, and rebuild the stack while the other team tries to hit you with the ball. Play solo against bots or host a room with friends; online play is smooth even with many players.",
       "howTo": [
-        "🎯 Throw: press THROW and slide your finger up for more power (on a computer, hold the mouse or F). Slide sideways to aim.",
-        "🟢 The dotted path shows where the ball goes: green on the stack, red on a player. Full power is strongest but shakes your aim.",
-        "🏃 Rebuild: the throwing team gathers the scattered stones and stacks them biggest to smallest.",
-        "⚾ Dodge: the other team grabs the ball and throws to knock you out. Hide behind trees and haystacks; let go back on the button to cancel a throw."
+        "🎯 Throw: tap THROW and the ball goes to the best target, the stack or the nearest player in front of you.",
+        "👆 Want a different target? Hold THROW and drag to move the yellow ring; it snaps onto the stack or a player. Hold still a moment for a surer throw, then let go.",
+        "↩️ Changed your mind? Slide your finger back to the middle and let go to cancel. On a computer, aim with the mouse and click (or F).",
+        "🏃 Rebuild: the throwing team gathers the scattered stones and stacks them biggest to smallest, while the other team throws the ball to knock them out."
       ],
       "humans": [1, 14],
       "seats": "2v2 to 7v7 · bots fill seats",
